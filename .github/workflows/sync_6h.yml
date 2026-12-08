@@ -1,0 +1,36 @@
+name: Data Africano 6h Auto-Sync
+
+on:
+  schedule:
+    - cron: '0 3,9,15,21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run 6h ETL Sync Pipeline
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          API_FOOTBALL_MAX_REQ: '22'
+          OPEN_FEED_URL: ${{ secrets.OPEN_FEED_URL }}
+          SEASON_YEAR: '2026'
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          bash backend/cron_sync.sh
+      - name: Commit Only When Data Actually Changed
+        run: |
+          git config user.name "data-africano-bot"
+          git config user.email "bot@dataafricano.org"
+          git add public/data/players.packed.json public/data/meta.json
+          git diff --staged --quiet || (git commit -m "chore(data): 6h African scouting feed sync" && git push)
