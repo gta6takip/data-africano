@@ -1,0 +1,18 @@
+# Cloudflare Pages Edge Caching Headers
+# 6 saatlik güncelleme döngüsüyle (06:00 · 12:00 · 18:00 · 00:00 TSİ) uyumlu CDN önbellekleme.
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/players.packed.json
+  Cache-Control: public, max-age=900, s-maxage=21600, stale-while-revalidate=1800
+  Content-Type: application/json; charset=utf-8
+
+/data/meta.json
+  Cache-Control: public, max-age=300, s-maxage=900
+  Content-Type: application/json; charset=utf-8
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin

@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="original">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Africano — Afrika Futbolu Scouting &amp; İstatistik Terminali</title>
+  <meta name="description" content="54 Afrika ülkesi vatandaşı ve çifte pasaportlu 6.900+ futbolcu için sade, hızlı ve modern scouting & istatistik terminali." />
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/app.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <!-- Bespoke Scouting SVG Icon Sprite (Zero external icon CDN overhead) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+    <!-- Tactical Roster / Players -->
+    <symbol id="i-roster" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M12 4v16"/><circle cx="12" cy="12" r="2.75"/><path d="M3 9h2.5v6H3M21 9h-2.5v6H21"/>
+    </symbol>
+    <!-- Comparison Matrix VS -->
+    <symbol id="i-matrix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.4" fill="currentColor" stroke="none"/>
+    </symbol>
+    <!-- Continent Analytics -->
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 20h16"/><rect x="5.5" y="11" width="3" height="6" rx="1"/><rect x="10.5" y="6" width="3" height="11" rx="1"/><rect x="15.5" y="9" width="3" height="8" rx="1"/>
+    </symbol>
+    <!-- Shortlist Bookmark Star -->
+    <symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 4.5A2.5 2.5 0 0 1 8.5 2h7A2.5 2.5 0 0 1 18 4.5V21l-6-3.8L6 21V4.5z"/>
+    </symbol>
+    <!-- Live Data Signal -->
+    <symbol id="i-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="2.2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.5 5.5a9.2 9.2 0 0 0 0 13M18.5 5.5a9.2 9.2 0 0 1 0 13"/>
+    </symbol>
+    <!-- Search -->
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="7.2"/><path d="m20 20-3.8-3.8"/>
+    </symbol>
+    <!-- Theme 1: Orijinal Savanna Sun -->
+    <symbol id="i-theme-orig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/>
+    </symbol>
+    <!-- Theme 2: Alternatif Atlas Diamond -->
+    <symbol id="i-theme-alt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3 21 12l-9 9-9-9 9-9z"/><path d="M12 7.5 16.5 12 12 16.5 7.5 12 12 7.5z"/>
+    </symbol>
+    <!-- Theme 3: Koyu Floodlit Moon -->
+    <symbol id="i-theme-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/>
+    </symbol>
+    <!-- Filter Sliders -->
+    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2.2" fill="var(--surface)"/><circle cx="15.5" cy="12" r="2.2" fill="var(--surface)"/><circle cx="10.5" cy="18" r="2.2" fill="var(--surface)"/>
+    </symbol>
+    <!-- Reset Rotate -->
+    <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+    </symbol>
+    <!-- Users Squad -->
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9.5" cy="8" r="3.5"/><path d="M3 19.5a6.5 6.5 0 0 1 13 0"/><path d="M16.5 5.8a3.2 3.2 0 0 1 0 6.2M18 19.5a5 5 0 0 0-2.5-4.3"/>
+    </symbol>
+    <!-- U23 Rising Bolt -->
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M13 2 4.5 13.5H12L11 22l8.5-11.5H12L13 2z"/>
+    </symbol>
+    <!-- Football Goal Target -->
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><polygon points="12 7.2 16 10.1 14.5 14.8 9.5 14.8 8 10.1"/>
+    </symbol>
+    <!-- Globe / CAF -->
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/>
+    </symbol>
+    <!-- Passport Card -->
+    <symbol id="i-passport" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="3" width="16" height="18" rx="2.5"/><circle cx="12" cy="10" r="3"/><path d="M8.5 16.5h7"/>
+    </symbol>
+    <!-- Download CSV / PNG -->
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+    </symbol>
+    <!-- Density Rows -->
+    <symbol id="i-density" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 6h16M4 12h16M4 18h16"/>
+    </symbol>
+    <!-- Zebra Stripes -->
+    <symbol id="i-zebra" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="4" rx="1" fill="currentColor" fill-opacity="0.22"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1" fill="currentColor" fill-opacity="0.22"/>
+    </symbol>
+    <!-- Swap -->
+    <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 16 3 12l4-4M3 12h18M17 8l4 4-4 4"/>
+    </symbol>
+    <!-- Plus -->
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <!-- Arrow Up-Right (Open Dossier) -->
+    <symbol id="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 17 17 7M9 7h8v8"/>
+    </symbol>
+    <!-- Copy -->
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+    </symbol>
+    <!-- Close X -->
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 6 6 18M6 6l12 12"/>
+    </symbol>
+    <!-- Club Shield -->
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3 4.5 6v5.5c0 4.7 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.8 7.5-9.5V6L12 3z"/>
+    </symbol>
+    <!-- Flame / Top Scorer -->
+    <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2.5c1.5 3 4.5 4.8 4.5 9a5.5 5.5 0 1 1-11 0c0-2.1 1-4.1 2.2-5.4 0 1.8 1 2.9 2.1 3.1C10.5 6.8 11.2 4.5 12 2.5z"/>
+    </symbol>
+    <!-- Compare Split -->
+    <symbol id="i-vs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 3h5v5M8 21H3v-5M21 3l-7 7M3 21l7-7"/>
+    </symbol>
+    <!-- Official X (Twitter) Logo -->
+    <symbol id="i-x" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+    </symbol>
+    <!-- Upload -->
+    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 15V3m0 0-4 4m4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+    </symbol>
+  </svg>
+
+  <div class="kente-bar" aria-hidden="true"></div>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button id="brandHomeBtn" type="button" class="brand-btn">
+        <div class="brand-mark">
+          <img src="assets/logo.jpg" alt="Data Africano" width="36" height="36" />
+        </div>
+        <div>
+          <div class="brand-name">
+            <span>DATA AFRICANO</span>
+            <span class="season-pill">2026/27</span>
+          </div>
+          <div class="brand-sub">Afrika Scouting &amp; İstatistik</div>
+        </div>
+      </button>
+
+      <nav class="primary-nav" aria-label="Ana menü">
+        <button type="button" data-tab="database" class="nav-tab active">
+          <svg class="ico"><use href="#i-roster"/></svg>
+          <span>Oyuncular</span>
+          <span id="navTotalBadge" class="nav-badge">—</span>
+        </button>
+        <button type="button" data-tab="compare" class="nav-tab">
+          <svg class="ico"><use href="#i-vs"/></svg>
+          <span>Matris (VS)</span>
+        </button>
+        <button type="button" data-tab="analytics" class="nav-tab">
+          <svg class="ico"><use href="#i-chart"/></svg>
+          <span>Kıta Analitiği</span>
+        </button>
+        <button type="button" data-tab="shortlist" class="nav-tab">
+          <svg class="ico"><use href="#i-bookmark"/></svg>
+          <span>Takip</span>
+          <span id="shortlistCountBadge" class="nav-badge">0</span>
+        </button>
+        <button type="button" data-tab="sync" class="nav-tab">
+          <svg class="ico"><use href="#i-signal"/></svg>
+          <span>Veri Akışı</span>
+        </button>
+      </nav>
+
+      <div class="search-box">
+        <svg class="ico"><use href="#i-search"/></svg>
+        <input id="searchInput" type="search" autocomplete="off" placeholder="Oyuncu, kulüp, ülke, lig ara..." class="search-input" />
+        <span class="search-kbd" aria-hidden="true">/</span>
+      </div>
+
+      <!-- 3 African Themes with Bespoke Icons -->
+      <div class="theme-switcher" role="group" aria-label="Tema seçimi">
+        <button type="button" class="theme-btn active" data-set-theme="original" title="Orijinal — Savanna & Saha">
+          <svg class="ico ico-sm"><use href="#i-theme-orig"/></svg><span class="t-label">Orijinal</span>
+        </button>
+        <button type="button" class="theme-btn" data-set-theme="alternative" title="Alternatif — Atlas & Sahra">
+          <svg class="ico ico-sm"><use href="#i-theme-alt"/></svg><span class="t-label">Alternatif</span>
+        </button>
+        <button type="button" class="theme-btn" data-set-theme="dark" title="Koyu — Gece Stadyumu">
+          <svg class="ico ico-sm"><use href="#i-theme-dark"/></svg><span class="t-label">Koyu</span>
+        </button>
+      </div>
+
+      <button id="quickSyncBtn" type="button" class="sync-pill" title="6 saatlik otomatik eşitleme durumu (06·12·18·00 TSİ)">
+        <span class="live-dot"></span>
+        <span id="headerSyncTime">6s</span>
+      </button>
+
+      <button id="mobileFilterToggleBtn" type="button" class="btn btn-ghost btn-sm mobile-only">
+        <svg class="ico ico-sm"><use href="#i-sliders"/></svg>
+        <span>Filtre</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- ========================================================= -->
+    <!-- VIEW 1: SCOUTING DATABASE                                 -->
+    <!-- ========================================================= -->
+    <section id="view-database">
+      <div class="db-layout">
+        <!-- Left Filter & Quick-Access Rail -->
+        <aside id="leftSidebar" class="panel filter-rail" aria-label="Scouting filtreleri">
+          <div class="rail-head">
+            <div class="rail-title">
+              <svg class="ico" style="color:var(--accent);"><use href="#i-sliders"/></svg>
+              <span>Scouting Filtreleri</span>
+            </div>
+            <button id="resetFiltersBtn" type="button" class="reset-link">
+              <svg class="ico ico-xs"><use href="#i-reset"/></svg>
+              <span>Sıfırla</span>
+            </button>
+          </div>
+
+          <button id="u23ToggleBtn" type="button" aria-pressed="false" class="u23-switch">
+            <span style="display:inline-flex;align-items:center;gap:6px;">
+              <svg class="ico ico-sm" style="color:var(--gold);"><use href="#i-bolt"/></svg>
+              <span>Sadece U23 (≤ 23)</span>
+            </span>
+            <span style="display:flex;align-items:center;gap:8px;">
+              <span id="sidebarU23Count" class="num" style="font-size:11px;color:var(--ink-3);">—</span>
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </span>
+          </button>
+
+          <div class="field-group">
+            <span class="field-label"><svg class="ico ico-xs"><use href="#i-passport"/></svg> Uyruk / Pasaport</span>
+            <div class="segmented" role="group" aria-label="Pasaport tipi">
+              <button type="button" class="seg-btn active" data-passport="all">Tümü</button>
+              <button type="button" class="seg-btn" data-passport="primary">Milli</button>
+              <button type="button" class="seg-btn" data-passport="dual_passport">Çifte</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label"><svg class="ico ico-xs"><use href="#i-globe"/></svg> Hızlı Ülke Seçimi</span>
+            <div id="quickNationsRow" class="quick-nations"></div>
+          </div>
+
+          <div class="field-group">
+            <label for="countryFilter" class="field-label">Tüm Afrika Ülkeleri (54 CAF)</label>
+            <select id="countryFilter" class="select-ctrl"><option value="">Tüm Ülkeler</option></select>
+          </div>
+
+          <div class="field-group">
+            <label for="leagueFilter" class="field-label">Lig</label>
+            <select id="leagueFilter" class="select-ctrl"><option value="">Tüm Ligler</option></select>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Mevki Grubu</span>
+            <div class="pos-grid" id="posChipGrid">
+              <button type="button" class="pos-chip active" data-pos="">Tümü</button>
+              <button type="button" class="pos-chip" data-pos="Forvet">Forvet</button>
+              <button type="button" class="pos-chip" data-pos="Kanat">Kanat</button>
+              <button type="button" class="pos-chip" data-pos="Orta Saha">Orta S.</button>
+              <button type="button" class="pos-chip" data-pos="Defans">Defans</button>
+              <button type="button" class="pos-chip" data-pos="Kaleci">Kaleci</button>
+            </div>
+          </div>
+
+          <div class="range-list">
+            <div>
+              <div class="range-head"><span>Min. Gol</span><strong id="minGoalsVal">0</strong></div>
+              <input id="minGoalsRange" type="range" min="0" max="20" value="0" />
+            </div>
+            <div>
+              <div class="range-head"><span>Min. Asist</span><strong id="minAssistsVal">0</strong></div>
+              <input id="minAssistsRange" type="range" min="0" max="10" value="0" />
+            </div>
+            <div>
+              <div class="range-head"><span>Maks. Yaş</span><strong id="maxAgeVal">42</strong></div>
+              <input id="maxAgeRange" type="range" min="17" max="42" value="42" />
+            </div>
+          </div>
+
+          <button id="exportCsvBtn" type="button" class="btn btn-soft" style="width:100%;">
+            <svg class="ico ico-sm"><use href="#i-download"/></svg>
+            <span>Filtreli Listeyi CSV İndir</span>
+          </button>
+        </aside>
+
+        <!-- Main Scouting Stage -->
+        <div class="stage-col">
+          <!-- Pulse KPIs + 3 Bespoke Discovery Spotlights -->
+          <div class="pulse-row">
+            <div class="panel kpi-bar">
+              <div class="kpi-cell">
+                <div class="kpi-top">
+                  <span class="kpi-label">Listelenen</span>
+                  <svg class="ico ico-sm" style="color:var(--ink-3);"><use href="#i-users"/></svg>
+                </div>
+                <div id="kpiTotalPlayers" class="kpi-val">—</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-top">
+                  <span class="kpi-label">U23 Havuzu</span>
+                  <svg class="ico ico-sm" style="color:var(--gold);"><use href="#i-bolt"/></svg>
+                </div>
+                <div id="kpiU23Count" class="kpi-val gold">—</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-top">
+                  <span class="kpi-label">Toplam Gol</span>
+                  <svg class="ico ico-sm" style="color:var(--accent);"><use href="#i-target"/></svg>
+                </div>
+                <div id="kpiTotalGoals" class="kpi-val accent">—</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-top">
+                  <span class="kpi-label">Ülke / Lig</span>
+                  <svg class="ico ico-sm" style="color:var(--clay);"><use href="#i-globe"/></svg>
+                </div>
+                <div id="kpiCoverage" class="kpi-val clay">—</div>
+              </div>
+            </div>
+
+            <div id="spotlightStrip" class="spotlight-strip"></div>
+          </div>
+
+          <!-- Quick League & Lens Presets with Crisp Country Flags -->
+          <div class="preset-row">
+            <div id="quickPresetBar" class="preset-strip" role="group" aria-label="Hızlı filtreler">
+              <button type="button" data-preset="all" class="preset-btn active">Tümü</button>
+              <button type="button" data-preset="u23" class="preset-btn"><svg class="ico ico-xs"><use href="#i-bolt"/></svg>U23 Radar</button>
+              <button type="button" data-preset="dual" class="preset-btn"><svg class="ico ico-xs"><use href="#i-passport"/></svg>Çifte Pasaport</button>
+              <button type="button" data-preset="league:Premier League" class="preset-btn">
+                <svg class="flag-svg" viewBox="0 0 16 11" aria-hidden="true"><rect width="16" height="11" fill="#FFFFFF"/><rect x="6.6" width="2.8" height="11" fill="#CF142B"/><rect y="4.1" width="16" height="2.8" fill="#CF142B"/></svg>
+                <span>Premier League</span>
+              </button>
+              <button type="button" data-preset="league:La Liga" class="preset-btn">
+                <svg class="flag-svg" viewBox="0 0 16 11" aria-hidden="true"><rect width="16" height="11" fill="#AA151B"/><rect y="2.75" width="16" height="5.5" fill="#F1BF00"/><rect x="3.5" y="4" width="2" height="3" rx="0.4" fill="#AA151B"/></svg>
+                <span>La Liga</span>
+              </button>
+              <button type="button" data-preset="league:Ligue 1" class="preset-btn">
+                <svg class="flag-svg" viewBox="0 0 16 11" aria-hidden="true"><rect width="5.34" height="11" fill="#002395"/><rect x="5.33" width="5.34" height="11" fill="#FFFFFF"/><rect x="10.66" width="5.34" height="11" fill="#ED2939"/></svg>
+                <span>Ligue 1</span>
+              </button>
+              <button type="button" data-preset="league:Bundesliga" class="preset-btn">
+                <svg class="flag-svg" viewBox="0 0 16 11" aria-hidden="true"><rect width="16" height="3.67" fill="#111111"/><rect y="3.67" width="16" height="3.67" fill="#DD0000"/><rect y="7.33" width="16" height="3.67" fill="#FFCE00"/></svg>
+                <span>Bundesliga</span>
+              </button>
+              <button type="button" data-preset="league:Serie A" class="preset-btn">
+                <svg class="flag-svg" viewBox="0 0 16 11" aria-hidden="true"><rect width="5.34" height="11" fill="#009246"/><rect x="5.33" width="5.34" height="11" fill="#FFFFFF"/><rect x="10.66" width="5.34" height="11" fill="#CE2B37"/></svg>
+                <span>Serie A</span>
+              </button>
+              <button type="button" data-preset="league:Süper Lig" class="preset-btn">
+                <svg class="flag-svg" viewBox="0 0 16 11" aria-hidden="true"><rect width="16" height="11" fill="#E30A17"/><circle cx="6.2" cy="5.5" r="2.7" fill="#FFFFFF"/><circle cx="7.0" cy="5.5" r="2.1" fill="#E30A17"/><polygon points="10.2,4.1 10.6,5.2 11.7,5.2 10.8,5.9 11.1,7.0 10.2,6.3 9.3,7.0 9.6,5.9 8.7,5.2 9.8,5.2" fill="#FFFFFF"/></svg>
+                <span>Süper Lig</span>
+              </button>
+            </div>
+            <span id="filterResultCount" class="num" style="font-size:11.5px;color:var(--ink-2);font-weight:600;">— oyuncu</span>
+          </div>
+
+          <div id="activeChipsRow" class="active-chips hidden"></div>
+          <div id="loadingBanner" class="panel loading-banner">Scouting veritabanı yükleniyor...</div>
+
+          <!-- Desktop Table Panel -->
+          <div id="desktopTablePanel" class="panel table-panel hidden">
+            <div class="table-toolbar">
+              <div class="lens-tabs" role="group" aria-label="Kolon görünümü">
+                <button type="button" class="lens-btn active" data-col-mode="overview">
+                  <svg class="ico ico-xs"><use href="#i-roster"/></svg><span>Genel</span>
+                </button>
+                <button type="button" class="lens-btn" data-col-mode="attack">
+                  <svg class="ico ico-xs"><use href="#i-target"/></svg><span>Hücum &amp; Verim</span>
+                </button>
+                <button type="button" class="lens-btn" data-col-mode="profile">
+                  <svg class="ico ico-xs"><use href="#i-passport"/></svg><span>Profil &amp; Pasaport</span>
+                </button>
+              </div>
+
+              <div class="table-prefs">
+                <button id="densityToggleBtn" type="button" class="pref-toggle" title="Ferah veya Kompakt satır aralığı">
+                  <svg class="ico ico-xs"><use href="#i-density"/></svg><span id="densityToggleLabel">Ferah</span>
+                </button>
+                <button id="zebraToggleBtn" type="button" class="pref-toggle active" title="Alternatif satır rengi">
+                  <svg class="ico ico-xs"><use href="#i-zebra"/></svg><span>Zebra</span>
+                </button>
+                <select id="sortSelect" aria-label="Sıralama" class="select-ctrl" style="width:auto;height:31px;font-size:12px;">
+                  <option value="goals_desc">Sırala: En Çok Gol</option>
+                  <option value="ga_desc">Sırala: Gol + Asist</option>
+                  <option value="value_desc">Sırala: Piyasa Değeri</option>
+                  <option value="eff_desc">Sırala: Maç Başı G+A</option>
+                  <option value="assists_desc">Sırala: En Çok Asist</option>
+                  <option value="rating_desc">Sırala: Reyting</option>
+                  <option value="age_asc">Sırala: En Genç</option>
+                  <option value="minutes_desc">Sırala: En Çok Maç</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table id="scoutTableEl" class="scout-table zebra">
+                <thead id="desktopTableHead"></thead>
+                <tbody id="desktopTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Mobile Cards -->
+          <div id="mobileCardsContainer" class="mobile-feed"></div>
+
+          <!-- Pagination -->
+          <div id="paginationBar" class="panel pagination-bar hidden">
+            <div id="pageInfoText" class="pagination-info">Sayfa 1 / 1</div>
+            <div class="pagination-controls">
+              <select id="pageSizeSelect" aria-label="Sayfa boyutu" class="select-ctrl" style="width:auto;height:30px;font-size:11.5px;">
+                <option value="25">25 / sayfa</option>
+                <option value="50" selected>50 / sayfa</option>
+                <option value="100">100 / sayfa</option>
+              </select>
+              <button id="prevPageBtn" type="button" class="btn btn-ghost btn-sm">← Önceki</button>
+              <button id="nextPageBtn" type="button" class="btn btn-primary btn-sm">Sonraki →</button>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div id="emptyStateBox" class="panel empty-state hidden">
+            <h3 style="font-size:16px;">Bu kriterlere uyan oyuncu bulunamadı.</h3>
+            <p style="font-size:12.5px;color:var(--ink-3);margin:0;">Filtreleri gevşetebilir veya tüm seçimleri sıfırlayabilirsiniz.</p>
+            <button id="emptyResetBtn" type="button" class="btn btn-primary btn-sm">
+              <svg class="ico ico-xs"><use href="#i-reset"/></svg><span>Filtreleri Sıfırla</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: COMPARISON MATRIX (2 or 3 PLAYERS)                -->
+    <!-- ========================================================= -->
+    <section id="view-compare" class="hidden">
+      <div class="panel section-pad">
+        <div class="compare-top">
+          <div>
+            <h2 style="font-size:21px;">Scouting Karşılaştırma Matrisi</h2>
+            <p style="font-size:12.5px;color:var(--ink-3);margin:3px 0 0;">2 veya 3 Afrikalı oyuncuyu Toplam ya da Maç Başı modunda yan yana kıyaslayın.</p>
+          </div>
+
+          <div class="compare-controls">
+            <div class="lens-tabs" role="group" aria-label="Metrik modu">
+              <button type="button" class="lens-btn active" data-cmp-mode="total">Toplam</button>
+              <button type="button" class="lens-btn" data-cmp-mode="per_match">Maç Başı</button>
+            </div>
+            <button id="toggleThirdPlayerBtn" type="button" class="btn btn-soft btn-sm">
+              <svg class="ico ico-xs"><use href="#i-plus"/></svg><span>3. Oyuncu Ekle</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="compare-controls" style="margin-top:14px;">
+          <div class="combo-wrap">
+            <input id="compareSearchA" type="text" class="input-ctrl" placeholder="1. Oyuncu ara..." autocomplete="off" />
+            <div id="compareDropA" class="combo-dropdown hidden"></div>
+          </div>
+          <button id="swapCompareBtn" type="button" class="btn btn-ghost btn-icon" title="1. ve 2. oyuncuyu değiştir" aria-label="Değiştir">
+            <svg class="ico ico-sm"><use href="#i-swap"/></svg>
+          </button>
+          <div class="combo-wrap">
+            <input id="compareSearchB" type="text" class="input-ctrl" placeholder="2. Oyuncu ara..." autocomplete="off" />
+            <div id="compareDropB" class="combo-dropdown hidden"></div>
+          </div>
+          <div id="compareWrapC" class="combo-wrap hidden">
+            <input id="compareSearchC" type="text" class="input-ctrl" placeholder="3. Oyuncu ara..." autocomplete="off" />
+            <div id="compareDropC" class="combo-dropdown hidden"></div>
+          </div>
+        </div>
+
+        <div class="preset-strip" style="margin-top:12px;">
+          <span style="font-size:11.5px;color:var(--ink-3);margin-right:4px;">Hazır Kıyaslar:</span>
+          <button type="button" class="preset-btn" data-matchup="tm-349066|tm-406040|tm-388165">Isak · Lookman · Wissa</button>
+          <button type="button" class="preset-btn" data-matchup="victor-osimhen|kylian-mbappe">Osimhen vs Mbappé</button>
+          <button type="button" class="preset-btn" data-matchup="lamine-yamal|yan-diomande">Yamal vs Diomande</button>
+          <button type="button" class="preset-btn" data-matchup="tm-96341|tm-656681">Lukaku vs Boniface</button>
+        </div>
+
+        <div class="compare-layout">
+          <div id="compareMatrixContainer" style="overflow-x:auto;"></div>
+          <div class="chart-box">
+            <div class="card-head" style="margin-bottom:8px;">
+              <h3 style="font-size:15px;">Normalize Performans Radarı</h3>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="compareChartCanvas"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: CONTINENT ANALYTICS                               -->
+    <!-- ========================================================= -->
+    <section id="view-analytics" class="hidden">
+      <div id="analyticsKpiRow" class="analytics-kpis"></div>
+
+      <div class="charts-grid">
+        <div class="panel section-pad">
+          <div class="card-head">
+            <div>
+              <h2 style="font-size:17px;">Ülkelere Göre Gol &amp; Asist Katkısı</h2>
+              <p>Toplam skor katkısına göre ilk 10 Afrika ülkesi</p>
+            </div>
+            <span class="tag tag-pos">CAF TOP 10</span>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="nationGoalsChart"></canvas></div>
+        </div>
+
+        <div class="panel section-pad">
+          <div class="card-head">
+            <div>
+              <h2 style="font-size:17px;">İlk 10 Ligde Afrikalı Oyuncu Yoğunluğu</h2>
+              <p>Profesyonel liglerdeki Afrikalı oyuncu dağılımı</p>
+            </div>
+            <span class="tag tag-u23">LİG DAĞILIMI</span>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="leagueDistChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="panel section-pad">
+        <div class="card-head">
+          <div>
+            <h2 style="font-size:17px;">U23 Afrika Scouting Radarı</h2>
+            <p>23 yaş ve altı piyasa değeri ve skorer verimiyle öne çıkan yetenekler</p>
+          </div>
+          <button id="jumpToU23DbBtn" type="button" class="btn btn-primary btn-sm">
+            <svg class="ico ico-xs"><use href="#i-bolt"/></svg><span>Tüm U23 Havuzunu Aç</span>
+          </button>
+        </div>
+        <div id="u23SpotlightGrid" class="u23-grid"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 4: SHORTLIST                                         -->
+    <!-- ========================================================= -->
+    <section id="view-shortlist" class="hidden">
+      <div class="panel section-pad" style="margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h2 style="font-size:20px;">Kişisel Scouting Takip Listem</h2>
+          <p style="font-size:12.5px;color:var(--ink-3);margin:3px 0 0;">İşaretlediğiniz oyuncular tarayıcınızda güvenle saklanır; tek tıkla kıyaslayabilir veya CSV indirebilirsiniz.</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button id="exportShortlistBtn" type="button" class="btn btn-primary btn-sm">
+            <svg class="ico ico-xs"><use href="#i-download"/></svg><span>CSV İndir</span>
+          </button>
+          <button id="clearShortlistBtn" type="button" class="btn btn-ghost btn-sm">
+            <svg class="ico ico-xs"><use href="#i-close"/></svg><span>Temizle</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="shortlistGrid" class="shortlist-grid"></div>
+      <div id="shortlistEmpty" class="panel empty-state hidden">
+        <svg class="ico ico-lg" style="color:var(--ink-3);width:28px;height:28px;"><use href="#i-bookmark"/></svg>
+        <h3 style="font-size:16px;">Takip listeniz henüz boş.</h3>
+        <p style="font-size:12.5px;color:var(--ink-3);margin:0;">Veritabanındaki herhangi bir oyuncunun takip simgesine tıklayarak listenizi oluşturun.</p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 5: SYNC & ZERO-COST EDGE INFRASTRUCTURE              -->
+    <!-- ========================================================= -->
+    <section id="view-sync" class="hidden">
+      <div class="panel section-pad">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+          <div style="max-width:680px;">
+            <span class="tag tag-pos" style="margin-bottom:6px;">ZERO-COST EDGE MİMARİ</span>
+            <h2 style="font-size:21px;">Veri Akışı &amp; 6 Saatlik Otomatik Senkronizasyon</h2>
+            <p style="font-size:13px;color:var(--ink-2);margin:6px 0 0;">
+              GitHub Actions her 6 saatte bir (06:00 · 12:00 · 18:00 · 00:00 TSİ) 54 CAF ülkesi ve çifte pasaport verisini sözlük-sıkıştırmalı (~174 KB Brotli) statik pakete dönüştürür. Cloudflare Pages değişikliği otomatik yayına alır; arama, kıyaslama ve analitik 0ms hızda tamamen tarayıcıda çalışır.
+            </p>
+          </div>
+          <button id="manualSyncNowBtn" type="button" class="btn btn-primary">
+            <svg class="ico ico-sm"><use href="#i-signal"/></svg><span>Veriyi Yenile</span>
+          </button>
+        </div>
+
+        <div class="sync-meta-strip">
+          <div class="sync-box">
+            <div class="kpi-label">Son Güncelleme</div>
+            <div id="syncPanelTimestamp" class="num" style="font-size:13px;font-weight:700;margin-top:4px;">—</div>
+          </div>
+          <div class="sync-box">
+            <div class="kpi-label">Güncelleme Sıklığı</div>
+            <div class="num" style="font-size:13px;font-weight:700;margin-top:4px;color:var(--accent);">6 Saatte 1 (06·12·18·00)</div>
+          </div>
+          <div class="sync-box">
+            <div class="kpi-label">Toplam / Çifte Pasaport</div>
+            <div id="syncCountsLabel" class="num" style="font-size:13px;font-weight:700;margin-top:4px;">—</div>
+          </div>
+          <div class="sync-box">
+            <div class="kpi-label">Aktif Kaynak</div>
+            <div id="backendStatusBadge" class="num" style="font-size:12px;font-weight:700;margin-top:4px;color:var(--gold);">CDN PACKED (6S)</div>
+          </div>
+        </div>
+
+        <div class="sync-box" style="margin-bottom:14px;">
+          <h3 style="font-size:15px;margin-bottom:3px;">İsteğe Bağlı Canlı API / Supabase REST Bağlantısı</h3>
+          <p style="font-size:12px;color:var(--ink-3);margin:0 0 10px;">Kendi FastAPI, Cloudflare Worker veya Supabase REST ucunuzu bağlayıp canlı veri çekebilirsiniz.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <input id="backendApiUrlInput" type="url" placeholder="https://api.dataafricano.org/api/players veya data/players.packed.json" class="input-ctrl num" style="flex:1;min-width:240px;" />
+            <button id="fetchBackendApiBtn" type="button" class="btn btn-primary">
+              <svg class="ico ico-sm"><use href="#i-signal"/></svg><span>Bağlan &amp; Çek</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sync-grid">
+          <div class="sync-box">
+            <h3 style="font-size:15px;margin-bottom:4px;">JSON İçe &amp; Dışa Aktar</h3>
+            <p style="font-size:12px;color:var(--ink-3);margin:0 0 12px;">Kendi scouting listenizi veya güncel JSON akışınızı tarayıcıya aktarın.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <label class="btn btn-primary" style="cursor:pointer;">
+                <input id="importFileInput" type="file" accept=".json" class="hidden" />
+                <svg class="ico ico-sm"><use href="#i-upload"/></svg><span>JSON Yükle</span>
+              </label>
+              <button id="downloadJsonBtn" type="button" class="btn btn-ghost">
+                <svg class="ico ico-sm"><use href="#i-download"/></svg><span>Örnek JSON İndir (100)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sync-box">
+            <h3 style="font-size:15px;margin-bottom:8px;">Hızlı Scout Kaydı Ekle</h3>
+            <form id="addPlayerForm" class="form-grid-2">
+              <input id="newPlayerName" type="text" required placeholder="Oyuncu Adı" class="input-ctrl" />
+              <input id="newPlayerCountry" type="text" required placeholder="Ülke (örn. Nijerya)" class="input-ctrl" />
+              <input id="newPlayerClub" type="text" required placeholder="Kulüp" class="input-ctrl" />
+              <input id="newPlayerLeague" type="text" required placeholder="Lig" class="input-ctrl" />
+              <select id="newPlayerPos" class="select-ctrl">
+                <option value="ST">ST</option><option value="LW">LW</option><option value="RW">RW</option>
+                <option value="CAM">CAM</option><option value="CM">CM</option><option value="DM">DM</option>
+                <option value="CB">CB</option><option value="RB">RB</option><option value="LB">LB</option><option value="GK">GK</option>
+              </select>
+              <div class="form-grid-3">
+                <input id="newPlayerAge" type="number" min="15" max="42" required placeholder="Yaş" class="input-ctrl" />
+                <input id="newPlayerGoals" type="number" min="0" value="0" placeholder="G" class="input-ctrl" />
+                <input id="newPlayerAssists" type="number" min="0" value="0" placeholder="A" class="input-ctrl" />
+              </div>
+              <button type="submit" class="btn btn-clay" style="grid-column:span 2;">
+                <svg class="ico ico-sm"><use href="#i-plus"/></svg><span>Oturuma Ekle</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand-col">
+        <div class="footer-brand-line">
+          <strong>DATA AFRICANO</strong>
+          <span class="footer-sep">·</span>
+          <span>Kâr amacı gütmeyen, scouting ve futbol tutkunları için %100 ücretsiz veritabanı.</span>
+        </div>
+        <div class="footer-links" role="navigation" aria-label="Bilgilendirme ve yasal bağlantılar">
+          <button type="button" class="footer-link-btn" data-info-modal="about">Hakkında</button>
+          <span class="footer-sep">·</span>
+          <button type="button" class="footer-link-btn" data-info-modal="sources">Veri Kaynakları</button>
+          <span class="footer-sep">·</span>
+          <button type="button" class="footer-link-btn" data-info-modal="kvkk">KVKK &amp; Gizlilik</button>
+          <span class="footer-sep">·</span>
+          <button type="button" class="footer-link-btn" data-info-modal="cookies">Çerez Politikası</button>
+        </div>
+      </div>
+
+      <a href="https://x.com/kazarre13" target="_blank" rel="noopener noreferrer" class="dev-x-badge" title="Geliştirici X (Twitter) profilini yeni sekmede aç">
+        <span class="dev-label">Geliştirici:</span>
+        <svg class="ico ico-xs" aria-hidden="true"><use href="#i-x"/></svg>
+        <span class="num">@kazarre13</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Clean Legal & About Info Modal -->
+  <div id="infoModal" class="info-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="panel info-modal-card">
+      <div class="kente-bar" aria-hidden="true" style="position:static;border-radius:12px 12px 0 0;"></div>
+      <div class="info-modal-head">
+        <div>
+          <span id="infoModalEyebrow" class="tag tag-pos" style="margin-bottom:5px;">BİLGİLENDİRME</span>
+          <h3 id="infoModalTitle" style="font-size:19px;">Hakkında</h3>
+        </div>
+        <button id="closeInfoModalBtn" type="button" class="btn btn-ghost btn-icon" aria-label="Kapat">
+          <svg class="ico"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="info-modal-tabs" role="tablist" aria-label="Bilgi sekmeleri">
+        <button type="button" class="lens-btn" data-info-tab="about">Hakkında</button>
+        <button type="button" class="lens-btn" data-info-tab="sources">Kaynaklar</button>
+        <button type="button" class="lens-btn" data-info-tab="kvkk">KVKK</button>
+        <button type="button" class="lens-btn" data-info-tab="cookies">Çerezler</button>
+      </div>
+      <div id="infoModalBody" class="info-modal-body"></div>
+      <div class="info-modal-foot">
+        <a href="https://x.com/kazarre13" target="_blank" rel="noopener noreferrer" class="dev-x-badge">
+          <span class="dev-label">Geliştirici:</span>
+          <svg class="ico ico-xs" aria-hidden="true"><use href="#i-x"/></svg>
+          <span class="num">@kazarre13</span>
+        </a>
+        <button id="closeInfoModalFootBtn" type="button" class="btn btn-primary btn-sm">Anladım</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-nav" aria-label="Mobil menü">
+    <button type="button" data-tab="database" class="mob-tab active">
+      <svg class="ico ico-lg"><use href="#i-roster"/></svg>
+      <span>Oyuncular</span>
+    </button>
+    <button type="button" data-tab="compare" class="mob-tab">
+      <svg class="ico ico-lg"><use href="#i-vs"/></svg>
+      <span>Matris</span>
+    </button>
+    <button type="button" data-tab="analytics" class="mob-tab">
+      <svg class="ico ico-lg"><use href="#i-chart"/></svg>
+      <span>Analitik</span>
+    </button>
+    <button type="button" data-tab="shortlist" class="mob-tab">
+      <svg class="ico ico-lg"><use href="#i-bookmark"/></svg>
+      <span>Takip (<span id="mobileShortlistBadge">0</span>)</span>
+    </button>
+    <button type="button" data-tab="sync" class="mob-tab">
+      <svg class="ico ico-lg"><use href="#i-signal"/></svg>
+      <span>Akış</span>
+    </button>
+  </nav>
+
+  <!-- Slide-Over Player Scouting Dossier -->
+  <div id="playerModal" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalPlayerName">
+    <div class="drawer-panel">
+      <div class="kente-bar" aria-hidden="true"></div>
+      <div class="drawer-scroll">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px;">
+              <span id="modalPosBadge" class="tag tag-pos">ST</span>
+              <span id="modalU23Badge" class="tag tag-u23 hidden"><svg class="ico ico-xs"><use href="#i-bolt"/></svg>U23 RADAR</span>
+              <span id="modalDualBadge" class="tag tag-dual hidden"><svg class="ico ico-xs"><use href="#i-passport"/></svg>ÇİFTE PASAPORT</span>
+              <span id="modalSourceBadge" class="num" style="font-size:11px;color:var(--ink-3);"></span>
+            </div>
+            <h2 id="modalPlayerName" style="font-size:26px;font-weight:800;">Oyuncu Adı</h2>
+            <p id="modalPlayerMeta" style="font-size:13px;color:var(--ink-2);margin:3px 0 0;"></p>
+            <div style="display:flex;gap:7px;margin-top:10px;flex-wrap:wrap;">
+              <button id="modalFilterClubBtn" type="button" class="btn btn-ghost btn-xs">
+                <svg class="ico ico-xs"><use href="#i-shield"/></svg><span>Kulüp Arkadaşları</span>
+              </button>
+              <button id="modalFilterCountryBtn" type="button" class="btn btn-ghost btn-xs">
+                <svg class="ico ico-xs"><use href="#i-globe"/></svg><span>Ülke Havuzu</span>
+              </button>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;flex-shrink:0;">
+            <button id="modalCompareBtn" type="button" class="btn btn-soft btn-sm">
+              <svg class="ico ico-xs"><use href="#i-vs"/></svg><span>Matris</span>
+            </button>
+            <button id="modalStarBtn" type="button" class="btn btn-ghost btn-icon" title="Takip listesi">
+              <svg id="modalStarIcon" class="ico"><use href="#i-bookmark"/></svg>
+            </button>
+            <button id="closeModalBtn" type="button" class="btn btn-ghost btn-icon" aria-label="Kapat">
+              <svg class="ico"><use href="#i-close"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="modalPrimaryStats" class="dossier-stats-6"></div>
+
+        <div class="dossier-visual-row">
+          <div class="pitch-card">
+            <div style="font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.06em;opacity:0.85;margin-bottom:4px;">SAHA KONUMU</div>
+            <div id="modalPitchSvg" style="width:100%;"></div>
+            <div id="modalPitchLabel" class="num" style="font-size:11px;font-weight:700;margin-top:4px;">ST · Forvet</div>
+          </div>
+          <div class="sync-box" style="display:flex;flex-direction:column;justify-content:center;">
+            <div class="field-label" style="margin-bottom:10px;" id="modalPctTitle">Mevki İçi Yüzdelik Sıralaması</div>
+            <div id="modalPercentiles"></div>
+          </div>
+        </div>
+
+        <div class="sync-box">
+          <div class="field-label" style="margin-bottom:10px;">Profil, Fiziksel &amp; Pasaport Detayları</div>
+          <div id="modalDetailGrid" class="dossier-details-4"></div>
+          <p id="modalScoutNote" style="font-size:12.5px;color:var(--ink-2);margin:12px 0 0;padding-top:10px;border-top:1px solid var(--border);"></p>
+        </div>
+
+        <div class="sync-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <div>
+              <h3 style="font-size:15px;">X (Twitter) Scouting Kartı</h3>
+              <p style="font-size:11.5px;color:var(--ink-3);margin:2px 0 0;">1200×675 editoryal PNG kart — tek tıkla indir &amp; paylaş</p>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button id="copyXPostBtn" type="button" class="btn btn-ghost btn-sm">
+                <svg class="ico ico-xs"><use href="#i-copy"/></svg><span>Metni Kopyala</span>
+              </button>
+              <button id="downloadXCardBtn" type="button" class="btn btn-clay btn-sm">
+                <svg class="ico ico-xs"><use href="#i-download"/></svg><span>PNG İndir</span>
+              </button>
+            </div>
+          </div>
+          <div class="x-card-frame">
+            <canvas id="xCardCanvas" width="1200" height="675"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBox" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>

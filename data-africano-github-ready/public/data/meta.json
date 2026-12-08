@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-12-04T14:47:23.602875+00:00",
+  "syncIntervalHours": 6,
+  "totalAfricanCountriesSupported": 54,
+  "countriesCovered": 52,
+  "leaguesCovered": 142,
+  "totalPlayers": 6927,
+  "dualPassportPlayers": 3271,
+  "u23Players": 2152,
+  "totalGoals": 6293,
+  "playersWithStats": 6785,
+  "scheduleTRT": [
+    "06:00",
+    "12:00",
+    "18:00",
+    "00:00"
+  ]
+}
